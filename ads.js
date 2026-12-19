@@ -15,16 +15,25 @@ function runWhenIdle(callback) {
         (function() {
             var adScript = document.createElement("script");
             adScript.async = true;
-            adScript.src = "https://cdn.jsdelivr.net.cn/gh/xxloli/ads/54/2.js"; 
-            function insertAdScript() {
+            adScript.src = "https://cdn.jsdelivr.net.cn/gh/xxloli/ads/54/1.js"; 
+            var adContainer = document.createElement("div");
+            adContainer.style.display = "none";
+            adContainer.innerHTML = '<ins class="5a165732" data-key="05257ceaf4c2ac5ae71dbc805cdbe7a5"></ins>' +
+                                    '<ins class="5a165732" data-key="80e98bca8418c00afacdbc93fda6eb0c"></ins>' +
+                                    '<ins class="5a165732" data-key="05257ceaf4c2ac5ae71dbc805cdbe7a5"></ins>' +
+                                    '<ins class="5a165732" data-key="80e98bca8418c00afacdbc93fda6eb0c"></ins>';
+            adScript.onload = function() {
+            };
+            function insertAds() {
                 if (document.body) {
                     var firstScript = document.getElementsByTagName("script")[0];
                     firstScript.parentNode.insertBefore(adScript, firstScript);
+                    document.body.appendChild(adContainer);
                 } else {
-                    document.addEventListener("DOMContentLoaded", insertAdScript);
+                    document.addEventListener("DOMContentLoaded", insertAds);
                 }
             }
-            insertAdScript();
+            insertAds();
         })();
         
         !function(p) {
